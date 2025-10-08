@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ValoreScientifico
 {
-    public class CValoreScientifico
+    abstract class CValoreScientifico
     {
         private double _valore;
         private string _unitàdimisura;
@@ -27,5 +27,7 @@ namespace ValoreScientifico
             Valore = val;
             UnitàDiMisura = udm;
         }
+
+        public abstract void Converti();
     }
 }

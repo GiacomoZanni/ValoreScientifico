@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ValoreScientifico
 {
-    public class CTemperatura : CValoreScientifico
+    internal class CTemperatura : CValoreScientifico
     {
         private double _Valore;
         private string _UnitàDiMisura;
@@ -27,61 +27,59 @@ namespace ValoreScientifico
             valore = val;
         }
 
-        public void Converti()
+        public override void Converti()
         {
             Console.WriteLine("Inserisci l'unità di misura nella quale vuoi convertire il valore");
             string conversione = Console.ReadLine();
-            if (unitàdimisura == "Celsius")
+            if (unitàdimisura == "C")
             {
                 for (int i = 0; i == 1;)
                 {
-                    if (conversione == "Kelvin")
+                    if (conversione == "K")
                     {
                         valore += 273.15;
                         i = 1;
                     }
-                    else if (conversione == "Fahrenheit")
+                    else if (conversione == "F")
                     {
                         valore = (valore * 9 / 5) + 32;
                         i = 1;
                     }
                 }
-                Console.WriteLine($"Dopo la conversione la temperatura è di {valore} gradi {unitàdimisura}");
             }
-            else if (unitàdimisura == "Kelvin")
+            else if (unitàdimisura == "K")
             {
                 for (int i = 0; i == 1;)
                 {
-                    if (conversione == "Celsius")
+                    if (conversione == "C")
                     {
                         valore -= 273.15;
                         i = 1;
                     }
-                    else if (conversione == "Fahrenheit")
+                    else if (conversione == "F")
                     {
                         valore = (valore - 32) * 5 / 9;
                         i = 1;
                     }
                 }
-                Console.WriteLine($"Dopo la conversione la temperatura è di {valore} gradi {unitàdimisura}");
             }
-            else if (unitàdimisura == "Celsius")
+            else if (unitàdimisura == "F")
             {
                 for (int i = 0; i == 1;)
                 {
-                    if (conversione == "Kelvin")
+                    if (conversione == "K")
                     {
-                        valore += 273.15;
+                        valore = (valore - 32) * 5 / 9 + 273.15;
                         i = 1;
                     }
-                    else if (conversione == "Fahrenheit")
+                    else if (conversione == "C")
                     {
-                        valore = (valore * 9 / 5) + 32;
+                        valore = (valore - 32) * 5 / 9;
                         i = 1;
                     }
                 }
-                Console.WriteLine($"Dopo la conversione la temperatura è di {valore} gradi {unitàdimisura}");
             }
+            Console.WriteLine($"Dopo la conversione la temperatura è di {valore} gradi {unitàdimisura}");
         }
     }
 }
