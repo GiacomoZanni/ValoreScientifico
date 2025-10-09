@@ -31,55 +31,43 @@ namespace ValoreScientifico
         {
             Console.WriteLine("Inserisci l'unità di misura nella quale vuoi convertire il valore");
             string conversione = Console.ReadLine();
-            if (unitàdimisura == "C")
+            switch (unitàdimisura)
             {
-                for (int i = 0; i == 1;)
-                {
-                    if (conversione == "K")
+                case "K":
+                    switch (conversione)
                     {
-                        valore += 273.15;
-                        i = 1;
+                        case "C":
+                            valore -= 273.15;
+                            break;
+                        case "F":
+                            valore = (valore - 273.15) * 5 / 9 + 32;
+                            break;
                     }
-                    else if (conversione == "F")
+                    break;
+                case "C":
+                    switch (conversione)
                     {
-                        valore = (valore * 9 / 5) + 32;
-                        i = 1;
+                        case "K":
+                            valore += 273.15;
+                            break;
+                        case "F":
+                            valore = (valore * 9 / 5) + 32;
+                            break;
                     }
-                }
+                    break;
+                case "F":
+                    switch (conversione)
+                    {
+                        case "C":
+                            valore = (valore - 32) * 5 / 9;
+                            break;
+                        case "K":
+                            valore = (valore - 32) * 5 / 9 + 273.15;
+                            break;
+                    }
+                    break;
             }
-            else if (unitàdimisura == "K")
-            {
-                for (int i = 0; i == 1;)
-                {
-                    if (conversione == "C")
-                    {
-                        valore -= 273.15;
-                        i = 1;
-                    }
-                    else if (conversione == "F")
-                    {
-                        valore = (valore - 32) * 5 / 9;
-                        i = 1;
-                    }
-                }
-            }
-            else if (unitàdimisura == "F")
-            {
-                for (int i = 0; i == 1;)
-                {
-                    if (conversione == "K")
-                    {
-                        valore = (valore - 32) * 5 / 9 + 273.15;
-                        i = 1;
-                    }
-                    else if (conversione == "C")
-                    {
-                        valore = (valore - 32) * 5 / 9;
-                        i = 1;
-                    }
-                }
-            }
-            Console.WriteLine($"Dopo la conversione la temperatura è di {valore} gradi {unitàdimisura}");
+            Console.WriteLine($"La temperatura dopo la conversione è di {valore} gradi {conversione}");
         }
     }
 }
