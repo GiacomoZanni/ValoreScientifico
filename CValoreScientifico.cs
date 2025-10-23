@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ValoreScientifico
 {
-    abstract class CValoreScientifico
+    abstract class CValoreScientifico : IValore
     {
         private double _valore;
         private string _unitàdimisura;
